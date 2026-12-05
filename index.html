@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แรงโน้มถ่วงของโลก</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;background:#0b1030;color:#fff;font-size:18px}
+nav{position:sticky;top:0;z-index:9;background:#151b4d;display:flex;gap:6px;padding:8px;overflow-x:auto}
+button{font-family:inherit;font-size:16px;border:0;border-radius:14px;padding:9px 14px;background:#ffb703;color:#222;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}nav button{background:#3a4399;color:#fff;white-space:nowrap}nav button.on{background:#ff6b9d}
+section{display:none;max-width:1000px;margin:auto;padding:16px}section.on{display:block}
+h1,h2{margin:.3em 0}h2{color:#ffd166}
+.cv{width:100%;height:340px;border-radius:18px;background:radial-gradient(#1b2a6b,#050818);overflow:hidden;touch-action:none}
+.cv canvas{display:block;width:100%;height:100%}
+.box{background:#1d2566;border-radius:16px;padding:12px 16px;margin:10px 0}
+.info{background:#fff;color:#222;border-radius:16px;padding:12px;margin:10px 0;min-height:56px}
+.hero{text-align:center}.hero h1{font-size:2.4em;color:#ffd166}.hero .cv{height:400px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:linear-gradient(160deg,#4cc9f0,#4361ee);border-radius:18px;height:170px;text-align:center;cursor:pointer;overflow:hidden;position:relative;padding:6px}
+.card b{position:absolute;bottom:6px;left:0;right:0}.card .e{font-size:60px;display:block;margin-top:14px;animation:fall 1.6s ease-in infinite}
+.card .e.up{animation:up 1.8s ease-in-out infinite}.card .e.walk{animation:jump 1s ease-out infinite}
+@keyframes fall{0%{transform:translateY(-30px)}80%,100%{transform:translateY(50px)}}
+@keyframes up{0%,100%{transform:translateY(50px)}50%{transform:translateY(-20px)}}
+@keyframes jump{0%,100%{transform:translateY(40px)}50%{transform:translateY(-10px)}}
+.ok{background:#2a9d4a!important;color:#fff}.no{background:#e63946!important;color:#fff}
+.opt{display:block;width:100%;margin:6px 0;text-align:left;background:#eef}
+.big{font-size:70px;text-align:center}
+.cmp{display:flex;gap:10px;flex-wrap:wrap}.cmp>div{flex:1;min-width:230px;text-align:center}
+.spring{width:24px;margin:auto;background:repeating-linear-gradient(#aaa 0 4px,#555 4px 8px);transition:height .6s}
+.wt{width:56px;height:56px;margin:auto;background:#777;border-radius:8px;line-height:56px;font-weight:700}
+.sel button.on{outline:4px solid #fff}
+canvas#a2{width:100%;max-width:420px;display:block;margin:auto;background:#050818;border-radius:18px;touch-action:none}
+</style></head><body>
+<nav id="nav"></nav>
+
+<section id="home" class="hero on">
+<h1>🌍 แรงโน้มถ่วงของโลก</h1><p>ทำไมสิ่งของจึงตกลงสู่พื้นโลกนะ?</p>
+<div class="cv" id="c0"></div>
+<p>⚽ ลูกบอลตกลงสู่พื้น &nbsp; 🍎 ผลไม้หล่นจากต้นไม้ &nbsp; 🧒 เด็กโยนลูกบอลขึ้นฟ้า (ดูในห้องทดลอง)</p>
+<div class="row"><button data-go="l1">📖 เริ่มเรียนรู้</button><button data-go="lab">🔬 ห้องทดลองวิทยาศาสตร์</button><button data-go="quiz">📝 แบบทดสอบ</button></div>
+</section>
+
+<section id="l1"><h2>บทเรียนที่ 1 แรงโน้มถ่วงของโลกคืออะไร</h2>
+<div class="box">แรงโน้มถ่วงของโลก คือ <b>แรงดึงดูดที่โลกกระทำต่อวัตถุ</b> ทำให้วัตถุถูกดึงเข้าหาศูนย์กลางของโลก<ul>
+<li>โลกมีแรงโน้มถ่วง</li><li>เป็น <b>แรงไม่สัมผัส</b> (ไม่ต้องแตะวัตถุก็ดึงได้)</li><li>ทิศทางชี้เข้าสู่ <b>ศูนย์กลางโลก</b></li><li>ทำให้วัตถุตกลงสู่พื้นโลก</li><li>ทำให้วัตถุ <b>มีน้ำหนัก</b></li></ul></div>
+<div class="cv" id="c1"></div><div class="info" id="i1">👆 ลากเพื่อหมุนโลก เลื่อนล้อเมาส์/บีบนิ้วเพื่อซูม แล้วคลิกลูกบอลเพื่อดูทิศทางแรงโน้มถ่วง</div></section>
+
+<section id="l2"><h2>บทเรียนที่ 2 ผลของแรงโน้มถ่วงต่อวัตถุ</h2><p>คลิกภาพเพื่อดูคำอธิบาย</p><div class="cards" id="k2"></div><div class="info" id="i2"></div></section>
+
+<section id="l3"><h2>บทเรียนที่ 3 ทิศทางของแรงโน้มถ่วง</h2>
+<div class="box">แรงโน้มถ่วงชี้เข้าสู่ <b>ศูนย์กลางโลก</b> ไม่ได้ชี้ "ลงล่าง" ทางเดียวกันทุกที่ คนที่อยู่คนละด้านของโลกจึงยืนอยู่บนพื้นได้เหมือนกัน</div>
+<div class="cv" id="c3"></div><div class="info" id="i3">👆 หมุนโลก 360° ซูมเข้า-ออก และคลิกลูกบอลได้</div></section>
+
+<section id="l4"><h2>บทเรียนที่ 4 มวลและน้ำหนัก</h2>
+<div class="cmp"><div class="box"><h3>⚖️ มวล (Mass)</h3>ปริมาณเนื้อสารในวัตถุ หน่วย <b>กิโลกรัม (kg)</b><br>ไม่เปลี่ยนเมื่อเปลี่ยนสถานที่ <br>วัดด้วยเครื่องชั่งมวล</div>
+<div class="box"><h3>🧲 น้ำหนัก (Weight)</h3>แรงโน้มถ่วงที่กระทำต่อวัตถุ หน่วย <b>นิวตัน (N)</b><br>ขึ้นอยู่กับแรงโน้มถ่วงของสถานที่<br>วัดด้วยเครื่องชั่งสปริง</div></div>
+<div class="cmp" id="cm"></div>
+<div class="info">ถือวัตถุ 1 kg เท่าเดิม แต่บนดวงจันทร์น้ำหนักน้อยกว่าบนโลก เพราะดวงจันทร์มีแรงโน้มถ่วงน้อยกว่า</div></section>
+
+<section id="l5"><h2>บทเรียนที่ 5 แรงโน้มถ่วงกับชีวิตประจำวัน</h2><p>คลิกภาพเพื่อเรียนรู้เพิ่มเติม</p><div class="cards" id="k5"></div><div class="info" id="i5"></div></section>
+
+<section id="lab"><h2>🔬 ห้องทดลองวิทยาศาสตร์ 3D</h2>
+<div class="box"><h3>การทดลองที่ 1 ปล่อยวัตถุให้ตกลงสู่พื้น</h3>
+<div class="row sel" id="s1"><button data-o="0" class="on">⚽ ลูกบอล</button><button data-o="1">🪶 ขนนก</button><button data-o="2">🪨 ก้อนหิน</button></div>
+<div class="cv" id="c4"></div>
+<div class="row"><button id="b1">⬆️ ยกวัตถุขึ้น</button><button id="b2">⬇️ ปล่อยวัตถุ</button><button id="b3">⏸️ หยุด/เล่นต่อ</button><button id="b4">🔁 เล่นซ้ำ</button></div>
+<div class="info" id="i4">เลือกวัตถุ แล้วกดยกขึ้น และปล่อย</div></div>
+<div class="box"><h3>การทดลองที่ 2 โยนลูกบอลขึ้นฟ้า</h3>
+<div class="cv" id="c5"></div><div class="row"><button id="b5">🧒 โยนลูกบอลขึ้น</button></div>
+<div class="info" id="i5b">กดปุ่มโยน ลูกศรสีแดงคือแรงโน้มถ่วง ชี้ลงตลอดเวลา</div></div>
+<div class="box"><h3>การทดลองที่ 3 เปรียบเทียบโลกกับดวงจันทร์</h3>
+<div class="row sel" id="s3"><button data-p="9.8" class="on">🌍 โลก (g = 9.8 m/s²)</button><button data-p="1.6">🌙 ดวงจันทร์ (g = 1.6 m/s²)</button></div>
+<div class="cmp"><div><div class="big" id="pl">🌍</div></div><div><div class="spring" id="sp"></div><div class="wt">1 kg</div></div>
+<div class="box" id="r3"></div></div></div></section>
+
+<section id="act"><h2>🎯 กิจกรรมฝึกทักษะ</h2>
+<div class="box"><h3>กิจกรรมที่ 1 อะไรทำให้วัตถุตกลงสู่พื้น</h3><div id="a1"></div></div>
+<div class="box"><h3>กิจกรรมที่ 2 ทิศทางของแรงโน้มถ่วง</h3><p>ลากหรือคลิกบนภาพ เพื่อวาดลูกศรจากลูกบอล ให้ชี้ทิศทางของแรงโน้มถ่วง</p>
+<canvas id="a2" width="420" height="420"></canvas><div class="info" id="r2">ลากลูกศรจากลูกบอล</div><div class="row"><button id="n2">🔄 ลูกบอลตำแหน่งใหม่</button></div></div>
+<div class="box"><h3>กิจกรรมที่ 3 มวลหรือน้ำหนัก</h3><div id="a3"></div></div></section>
+
+<section id="quiz"><h2>📝 แบบทดสอบท้ายบท (15 ข้อ)</h2><div class="box" id="qz"></div></section>
+
+<div style="position:fixed;right:10px;bottom:10px;z-index:9"><button id="snd">🔊 เสียง: เปิด</button></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let snd=true,AC;
+function beep(f,d=.15){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$('#snd').onclick=e=>{snd=!snd;e.target.textContent='🔊 เสียง: '+(snd?'เปิด':'ปิด')};
+/* nav */
+const names={home:'🏠 หน้าแรก',l1:'บทที่ 1',l2:'บทที่ 2',l3:'บทที่ 3',l4:'บทที่ 4',l5:'บทที่ 5',lab:'🔬 ห้องทดลอง',act:'🎯 กิจกรรม',quiz:'📝 ทดสอบ'};
+for(const k in names){const b=document.createElement('button');b.textContent=names[k];b.dataset.go=k;$('#nav').appendChild(b)}
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('[data-go]').forEach(b=>b.parentNode.id=='nav'&&b.classList.toggle('on',b.dataset.go==id));scrollTo(0,0);beep(660,.08)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+/* three helper */
+const scenes=[];
+function mk(id,z=8){const el=$(id),r=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(r.domElement);
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,1,.1,100);c.position.z=z;
+s.add(new THREE.AmbientLight(0xffffff,.7));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(5,8,6);s.add(d);
+const st=[];for(let i=0;i<300;i++)st.push((Math.random()-.5)*60,(Math.random()-.5)*40,-10-Math.random()*20);
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(st,3));s.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.12})));
+const o={el,r,s,c,upd:null,w:0,h:0};scenes.push(o);return o}
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
+for(const o of scenes){if(!o.el.offsetParent)continue;const w=o.el.clientWidth,h=o.el.clientHeight;
+if(w!=o.w||h!=o.h){o.w=w;o.h=h;o.r.setSize(w,h);o.c.aspect=w/h;o.c.updateProjectionMatrix()}
+o.upd&&o.upd(dt);o.r.render(o.s,o.c)}})();
+function earthTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#1e78e0';x.fillRect(0,0,512,256);x.fillStyle='#3cb043';
+for(let i=0;i<22;i++){x.beginPath();x.ellipse(Math.random()*512,30+Math.random()*190,15+Math.random()*40,10+Math.random()*25,Math.random()*3,0,7);x.fill()}
+x.fillStyle='#fff';x.globalAlpha=.6;for(let i=0;i<14;i++){x.beginPath();x.ellipse(Math.random()*512,Math.random()*256,20+Math.random()*30,6,0,0,7);x.fill()}
+return new THREE.CanvasTexture(c)}
+const earth=R=>new THREE.Mesh(new THREE.SphereGeometry(R,48,32),new THREE.MeshStandardMaterial({map:earthTex()}));
+const ball=(r,col)=>new THREE.Mesh(new THREE.SphereGeometry(r,24,16),new THREE.MeshStandardMaterial({color:col}));
+/* home */
+(()=>{const o=mk('#c0',10),e=earth(3);e.position.y=-3.2;o.s.add(e);
+const b=ball(.5,0xff3355),a=ball(.4,0xd62828),lf=ball(.12,0x2a9d4a);lf.position.set(0,.42,0);a.add(lf);
+b.position.x=1.5;a.position.x=-1.8;o.s.add(b,a);let t=0;
+o.upd=dt=>{t+=dt;e.rotation.y+=dt*.2;const f=(t%2.2)/2.2;b.position.y=5-f*f*(5-.1);a.position.y=5-(((t+1)%2.2)/2.2)**2*(5-.1);}})();
+/* earth scene (lesson 1 & 3) */
+const dirs=[[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[.7,.7,0],[-.7,-.7,0]].map(v=>new THREE.Vector3(...v).normalize());
+const dn=['ขั้วเหนือ (ด้านบน)','ขั้วใต้ (ด้านล่าง)','ด้านขวา','ด้านซ้าย','ด้านหน้า','ด้านหลัง','ด้านขวาบน','ด้านซ้ายล่าง'];
+function earthLab(cv,inf){const o=mk(cv,8),g=new THREE.Group();o.s.add(g);g.add(earth(2));
+const bs=dirs.map((d,i)=>{const b=ball(.28,[0xff3355,0xffb703,0x06d6a0,0xff6bd6,0xffffff,0x9b5de5,0x00bbf9,0xf15bb5][i]);b.position.copy(d).multiplyScalar(2.4);b.userData.i=i;g.add(b);
+g.add(new THREE.ArrowHelper(d.clone().negate(),d.clone().multiplyScalar(2.9),.8,0xffee00,.25,.18));return b});
+g.add(new THREE.Mesh(new THREE.SphereGeometry(.1,12,8),new THREE.MeshBasicMaterial({color:0xff0000})));
+let dr=false,mv=0,lx,ly,sel=null;const cn=o.r.domElement,ray=new THREE.Raycaster();
+cn.onpointerdown=e=>{dr=true;mv=0;lx=e.clientX;ly=e.clientY;cn.setPointerCapture(e.pointerId)};
+cn.onpointermove=e=>{if(!dr)return;const dx=e.clientX-lx,dy=e.clientY-ly;mv+=Math.abs(dx)+Math.abs(dy);g.rotation.y+=dx*.01;g.rotation.x+=dy*.01;lx=e.clientX;ly=e.clientY};
+cn.onpointerup=e=>{dr=false;if(mv>5)return;const r=cn.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},o.c);
+const h=ray.intersectObjects(bs)[0];if(h){sel=h.object;beep(520);$(inf).innerHTML='⚽ ลูกบอล'+dn[sel.userData.i]+': แรงโน้มถ่วงดึงลูกบอลเข้าสู่ <b>ศูนย์กลางโลก</b> ตามลูกศรสีเหลือง (ไม่ได้ชี้ลงล่างเหมือนกันทุกที่)'}};
+cn.onwheel=e=>{e.preventDefault();o.c.position.z=Math.min(14,Math.max(4.5,o.c.position.z+e.deltaY*.01))};
+let pd=0;cn.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)o.c.position.z=Math.min(14,Math.max(4.5,o.c.position.z-(d-pd)*.03));pd=d}},{passive:true});cn.addEventListener('touchend',()=>pd=0);
+o.upd=dt=>{if(!dr)g.rotation.y+=dt*.15;bs.forEach(b=>b.scale.setScalar(b==sel?1.0+.3*Math.sin(performance.now()/150):1))}}
+earthLab('#c1','#i1');earthLab('#c3','#i3');
+/* cards */
+function cards(k,inf,data){data.forEach(([e,t,c,x])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<span class="e ${c}">${e}</span><b>${t}</b>`;d.onclick=()=>{$(inf).innerHTML=`<b>${e} ${t}</b><br>${x}`;beep(440)};$(k).appendChild(d)})}
+cards('#k2','#i2',[['⚽','ปล่อยลูกบอล','','เมื่อปล่อยมือ แรงโน้มถ่วงดึงลูกบอลลงสู่พื้นโลก'],['🍎','ผลไม้หล่นจากต้น','','ผลไม้สุกหลุดจากก้าน แรงโน้มถ่วงจึงดึงให้หล่นลงพื้น'],['🏀','โยนลูกบอลขึ้น','up','ลูกบอลขึ้นช้าลง หยุดชั่วครู่ แล้วตกลงมา เพราะแรงโน้มถ่วงดึงตลอดเวลา'],['🤸','กระโดดขึ้น','walk','เรากระโดดขึ้นได้แค่ชั่วครู่ แรงโน้มถ่วงดึงให้กลับลงสู่พื้น'],['🌧️','ฝนตก','','หยดน้ำในเมฆใหญ่ขึ้นจนหนัก แรงโน้มถ่วงดึงให้ตกลงมา'],['💧','น้ำไหลลงที่ต่ำ','','แรงโน้มถ่วงดึงน้ำให้ไหลจากที่สูงลงสู่ที่ต่ำ']]);
+cards('#k5','#i5',[['🚶','เดินและกระโดด','walk','แรงโน้มถ่วงทำให้เรากดพื้นและเดินได้ ไม่ลอยหลุดไป'],['⚽','เล่นลูกบอล','up','ลูกบอลที่เตะหรือโยนขึ้นไปจะตกกลับลงมาเสมอ'],['🍌','ผลไม้ตก','','ผลไม้ที่สุกจะหล่นลงสู่พื้นดิน'],['🏞️','น้ำตกไหลจากที่สูง','','น้ำไหลลงจากที่สูงเพราะถูกแรงโน้มถ่วงดึง'],['☔','หยดฝนตก','','หยดฝนตกจากฟ้าลงสู่พื้น'],['🧰','เครื่องชั่งสปริง','','วัตถุถูกแรงโน้มถ่วงดึงสปริงให้ยืด ยิ่งหนักสปริงยิ่งยืด อ่านค่าเป็นนิวตัน (N)']]);
+/* lesson 4 compare */
+$('#cm').innerHTML=[['🌍','โลก',9.8],['🌙','ดวงจันทร์',1.6]].map(([e,n,g])=>`<div class="box"><div class="big">🧑‍🚀${e}</div><b>${n}</b><br>มวล = 1 kg (เท่าเดิม)<br>น้ำหนัก = <b>${g} N</b></div>`).join('');
+/* lab 1 */
+(()=>{const o=mk('#c4',9),fl=new THREE.Mesh(new THREE.BoxGeometry(8,.3,4),new THREE.MeshStandardMaterial({color:0x2a9d4a}));fl.position.y=-2.15;o.s.add(fl);
+const ob=[ball(.5,0xff3355),new THREE.Mesh(new THREE.SphereGeometry(.5,16,8),new THREE.MeshStandardMaterial({color:0xffffff})),new THREE.Mesh(new THREE.DodecahedronGeometry(.55),new THREE.MeshStandardMaterial({color:0x777777}))];
+ob[1].scale.set(.2,1,.5);ob.forEach(m=>{m.visible=false;o.s.add(m)});
+const ar=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(1.2,0,0),1.2,0xff2222);o.s.add(ar);
+let k=0,y=3,v=0,m='idle',t=0;const lan=()=>(k==1?-1.8:-1.5);
+function sel(i){k=i;ob.forEach((x,j)=>x.visible=j==i);y=3;v=0;m='idle'}sel(0);
+document.querySelectorAll('#s1 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#s1 button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel(+b.dataset.o);$('#i4').textContent='เลือกวัตถุแล้ว กดยกขึ้นและปล่อยได้เลย'});
+$('#b1').onclick=()=>{y=3;v=0;m='idle';beep(500)};
+const drop=()=>{if(m=='idle'||m=='stop'){m='fall';t=0;beep(300)}};$('#b2').onclick=drop;
+$('#b3').onclick=()=>{if(m=='fall')m='pause';else if(m=='pause')m='fall'};
+$('#b4').onclick=()=>{y=3;v=0;m='idle';drop()};
+o.upd=dt=>{if(m=='fall'){t+=dt;let a=9.8;if(k==1)a-=4*v;v+=a*dt;y-=v*dt;if(k==1)ob[1].position.x=Math.sin(t*4)*.4;if(y<=lan()){y=lan();m='stop';beep(180,.2);$('#i4').innerHTML='🌍 วัตถุตกถึงพื้น เพราะ <b>แรงโน้มถ่วงดึงวัตถุเข้าสู่พื้นโลก</b>'+(k==1?'<br>ขนนกตกช้ากว่าเพราะมีแรงต้านจากอากาศมาก แต่แรงโน้มถ่วงก็ยังดึงขนนกอยู่':'')}}
+ob[k].position.y=y;if(m=='idle')ob[k].position.x=0;ar.position.set(1.2,y+.6,0);ob[k].rotation.z=m=='fall'&&k==2?t*3:ob[k].rotation.z}})();
+/* lab 2 */
+(()=>{const o=mk('#c5',12),fl=new THREE.Mesh(new THREE.BoxGeometry(12,.3,4),new THREE.MeshStandardMaterial({color:0x2a9d4a}));fl.position.y=-2.15;o.s.add(fl);
+const kid=new THREE.Group(),bd=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,1.3,16),new THREE.MeshStandardMaterial({color:0xff6b9d}));bd.position.y=-1.2;
+const hd=ball(.4,0xffd3a8);hd.position.y=-.2;kid.add(bd,hd);kid.position.x=-2;o.s.add(kid);
+const b=ball(.3,0xffb703);o.s.add(b);const ar=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(),1.3,0xff2222);o.s.add(ar);
+let y=-.5,v=0,on=false;b.position.set(-1,y,0);
+$('#b5').onclick=()=>{y=-.5;v=9;on=true;beep(600)};
+o.upd=dt=>{if(on){v-=9.8*dt;y+=v*dt;if(y<=-.5){y=-.5;on=false;$('#i5b').textContent='ลูกบอลตกกลับลงมา เพราะแรงโน้มถ่วงดึงลงตลอดเวลา'}else $('#i5b').innerHTML=Math.abs(v)<1?'⏸️ ลูกบอลหยุดชั่วขณะที่จุดสูงสุด แต่แรงโน้มถ่วงยังดึงอยู่!':(v>0?'⬆️ ลูกบอลเคลื่อนที่ขึ้นช้าลง เพราะแรงโน้มถ่วงดึงลง':'⬇️ ลูกบอลตกลงเร็วขึ้น')}
+b.position.set(-1,y,0);ar.position.set(-.4,y+.65,0)}})();
+/* lab 3 */
+function l3(g){$('#pl').textContent=g==9.8?'🌍':'🌙';const w=(1*g).toFixed(1);$('#sp').style.height=(30+g*12)+'px';
+$('#r3').innerHTML=`มวล = <b>1 kg</b> (เท่าเดิม)<br>น้ำหนัก = 1 × ${g} = <b>${w} N</b><br>แรงโน้มถ่วงต่างกัน น้ำหนักจึงต่างกัน`}
+document.querySelectorAll('#s3 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#s3 button').forEach(x=>x.classList.remove('on'));b.classList.add('on');l3(+b.dataset.p);beep(450)});l3(9.8);
+/* generic MCQ */
+function mcq(id,items,enc){const el=$(id);let i=0,sc=0;
+function show(){if(i>=items.length){const p=sc/items.length;el.innerHTML=`<div class="big">${p>=.8?'🏆':p>=.5?'🌟':'💪'}</div><h3 style="text-align:center">คะแนนรวม ${sc}/${items.length}</h3><p style="text-align:center">${p>=.8?'เก่งมาก! เข้าใจแรงโน้มถ่วงดีเยี่ยม':p>=.5?'ทำได้ดี! ทบทวนอีกนิดจะเก่งขึ้นอีก':'สู้ ๆ นะ! ลองทบทวนบทเรียนแล้วทำใหม่'}</p><div class="row"><button id="rs${id.slice(1)}">🔁 ทำใหม่</button></div>`;$('#rs'+id.slice(1)).onclick=()=>{i=0;sc=0;show()};return}
+const [e,q,o,a,x]=items[i];el.innerHTML=`<small>ข้อ ${i+1}/${items.length} | คะแนน ${sc}</small><div class="big">${e}</div><h3>${q}</h3>`+o.map((t,j)=>`<button class="opt" data-j="${j}">${'กขคง'[j]}. ${t}</button>`).join('')+'<div class="info" id="fb" style="display:none"></div><div class="row"><button id="nx" style="display:none">ถัดไป ➡️</button></div>';
+el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll('.opt').forEach((z,n)=>{z.disabled=true;if(n==a)z.classList.add('ok')});
+if(j==a){sc++;beep(880)}else{b.classList.add('no');beep(200,.25)}
+const f=$('#fb');f.style.display='block';f.innerHTML=(j==a?'✅ ถูกต้อง! ':'❌ ยังไม่ถูก ')+x;$('#nx').style.display='';$('#nx').onclick=()=>{i++;show()}})}show()}
+mcq('#a1',[['🍎','ผลไม้หล่นจากต้นลงพื้น เพราะอะไร',['ลมพัด','แรงโน้มถ่วงของโลกดึง','ผลไม้อยากลง'],1,'แรงโน้มถ่วงของโลกดึงผลไม้เข้าหาโลก'],['⚽','ปล่อยลูกบอลจากมือ ลูกบอลจะเป็นอย่างไร',['ลอยค้าง','ลอยขึ้น','ตกลงสู่พื้น'],2,'แรงโน้มถ่วงดึงลูกบอลลงสู่พื้นโลก'],['🌧️','ทำไมฝนจึงตกลงมาจากฟ้า',['แรงโน้มถ่วงดึงหยดน้ำ','เมฆผลัก','ดวงอาทิตย์ดึง'],0,'แรงโน้มถ่วงดึงหยดน้ำลงสู่พื้นโลก'],['💧','น้ำไหลจากที่สูงลงที่ต่ำ เพราะอะไร',['น้ำมีขา','แรงโน้มถ่วงดึงน้ำ','ลมพัดน้ำ'],1,'แรงโน้มถ่วงดึงน้ำลงสู่ที่ต่ำ']]);
+mcq('#a3',[['⚖️','วัตถุมี 2 กิโลกรัม',['มวล','น้ำหนัก'],0,'กิโลกรัม (kg) เป็นหน่วยของมวล'],['🧰','สปริงยืดออกเมื่อแขวนวัตถุ อ่านค่าได้ 10 นิวตัน',['มวล','น้ำหนัก'],1,'นิวตัน (N) เป็นหน่วยของน้ำหนัก'],['🌙','ไปดวงจันทร์ ค่านี้ไม่เปลี่ยน',['มวล','น้ำหนัก'],0,'มวลเท่าเดิมทุกที่'],['🌙','ไปดวงจันทร์ ค่านี้น้อยลง',['มวล','น้ำหนัก'],1,'น้ำหนักขึ้นกับแรงโน้มถ่วงของสถานที่']]);
+mcq('#qz',[
+['🌍','แรงโน้มถ่วงของโลกคืออะไร',['แรงที่โลกดึงวัตถุเข้าหาศูนย์กลาง','แรงที่ผลักวัตถุออกไป','แรงจากลม','แรงจากแม่เหล็กเท่านั้น'],0,'โลกดึงดูดวัตถุเข้าหาศูนย์กลางโลก'],
+['⚽','ปล่อยลูกบอลจากมือ จะเกิดอะไรขึ้น',['ลอยขึ้น','ลอยค้าง','ตกลงสู่พื้น','ลอยไปด้านข้าง'],2,'แรงโน้มถ่วงดึงลูกบอลลง'],
+['🧲','แรงโน้มถ่วงเป็นแรงชนิดใด',['แรงสัมผัส','แรงไม่สัมผัส','แรงเสียดทาน','แรงลม'],1,'แรงโน้มถ่วงดึงได้โดยไม่ต้องสัมผัส'],
+['🎯','แรงโน้มถ่วงของโลกมีทิศทางใด',['ไปทางทิศเหนือ','ขึ้นฟ้า','เข้าสู่ศูนย์กลางโลก','ออกจากโลก'],2,'ชี้เข้าสู่ศูนย์กลางโลกเสมอ'],
+['🍎','ผลไม้หล่นจากต้นเพราะอะไร',['ลมดึง','แรงโน้มถ่วง','แสงแดด','ฝน'],1,'แรงโน้มถ่วงดึงผลไม้ลงพื้น'],
+['🏀','ลูกบอลที่โยนขึ้นถึงจุดสูงสุด แรงโน้มถ่วงยังดึงอยู่หรือไม่',['ไม่ดึงแล้ว','ยังดึงอยู่','ดึงเฉพาะตอนตก','ดึงเฉพาะตอนขึ้น'],1,'แรงโน้มถ่วงดึงลูกบอลตลอดเวลา'],
+['⚖️','มวลมีหน่วยเป็นอะไร',['นิวตัน','กิโลกรัม','เมตร','วินาที'],1,'มวลมีหน่วยกิโลกรัม (kg)'],
+['🧰','น้ำหนักมีหน่วยเป็นอะไร',['กิโลกรัม','เมตร','นิวตัน','ลิตร'],2,'น้ำหนักมีหน่วยนิวตัน (N)'],
+['🌙','นำวัตถุจากโลกไปดวงจันทร์ มวลจะเป็นอย่างไร',['มากขึ้น','น้อยลง','เท่าเดิม','เป็นศูนย์'],2,'มวลไม่เปลี่ยนเมื่อเปลี่ยนสถานที่'],
+['🌙','วัตถุเดียวกัน น้ำหนักบนดวงจันทร์เทียบกับบนโลก',['น้อยกว่า','มากกว่า','เท่ากัน','ไม่มีน้ำหนัก'],0,'ดวงจันทร์มีแรงโน้มถ่วงน้อยกว่าโลก'],
+['🧰','เครื่องชั่งสปริงใช้วัดอะไร',['มวล','น้ำหนัก','ความสูง','เวลา'],1,'ใช้วัดน้ำหนักเป็นนิวตัน'],
+['🌧️','หยดฝนตกจากฟ้าเพราะอะไร',['แรงโน้มถ่วงดึง','เมฆผลัก','ลมดึง','ความร้อน'],0,'แรงโน้มถ่วงดึงหยดน้ำลงสู่พื้น'],
+['🧍','คนที่อยู่อีกด้านของโลกยืนบนพื้นได้เพราะอะไร',['กาว','แรงโน้มถ่วงดึงเข้าสู่ศูนย์กลางโลก','ลมกดไว้','พื้นดึงเท้า'],1,'แรงโน้มถ่วงชี้เข้าศูนย์กลางโลกทุกด้าน'],
+['🪨','วัตถุมีน้ำหนักเพราะอะไร',['แรงโน้มถ่วงกระทำต่อวัตถุ','สีของวัตถุ','ขนาดเท่านั้น','อุณหภูมิ'],0,'น้ำหนักเกิดจากแรงโน้มถ่วงที่กระทำต่อวัตถุ'],
+['🌍','วัตถุมวล 1 kg บนโลก มีน้ำหนักประมาณเท่าใด',['1.6 N','9.8 N','0 N','98 N'],1,'น้ำหนัก = มวล × 9.8 ≈ 9.8 N']]);
+/* activity 2 */
+(()=>{const c=$('#a2'),x=c.getContext('2d'),C=210,R=90;let ang,end=null,dn=false;
+function pt(){return [C+Math.cos(ang)*(R+22),C+Math.sin(ang)*(R+22)]}
+function draw(){x.clearRect(0,0,420,420);x.fillStyle='#1e78e0';x.beginPath();x.arc(C,C,R,0,7);x.fill();x.fillStyle='#3cb043';x.beginPath();x.arc(C-30,C-20,25,0,7);x.arc(C+35,C+30,20,0,7);x.fill();
+x.fillStyle='#fff';x.font='13px Sarabun';x.textAlign='center';x.fillText('ศูนย์กลางโลก',C,C+5);
+const [bx,by]=pt();x.fillStyle='#ff3355';x.beginPath();x.arc(bx,by,14,0,7);x.fill();
+if(end){x.strokeStyle='#ffee00';x.lineWidth=5;x.beginPath();x.moveTo(bx,by);x.lineTo(end[0],end[1]);x.stroke()}}
+function nw(){ang=Math.random()*6.28;end=null;$('#r2').textContent='ลากลูกศรจากลูกบอล';draw()}
+const P=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*420/r.width,(e.clientY-r.top)*420/r.height]};
+c.onpointerdown=e=>{dn=true;end=P(e);draw()};c.onpointermove=e=>{if(dn){end=P(e);draw()}};
+c.onpointerup=()=>{dn=false;if(!end)return;const [bx,by]=pt(),ex=end[0]-bx,ey=end[1]-by,tx=C-bx,ty=C-by;
+const cs=(ex*tx+ey*ty)/(Math.hypot(ex,ey)*Math.hypot(tx,ty)||1);
+if(cs>.94){beep(880);$('#r2').innerHTML='✅ ถูกต้อง! ลูกศรชี้เข้าสู่ศูนย์กลางโลก'}else{beep(200,.25);$('#r2').innerHTML='❌ ยังไม่ถูก แรงโน้มถ่วงต้องชี้เข้าสู่ <b>ศูนย์กลางโลก</b> ลองใหม่!'}};
+$('#n2').onclick=nw;nw()})();
+</script></body></html>
